@@ -33,24 +33,7 @@ function App()
 
         return copy;
       });
-    let leftpos= e.clientX - offsetRef.current.x
-      let toppos = e.clientY - offsetRef.current.y
-      if((leftpos+50 > binl && leftpos <binr )&&( toppos +50 > bint && toppos < binb) )
-      {
-        setshowelem(prev => {
-          
-        const copy = [...prev];
-
-        copy[draggingidx] = {
-          x: lastpos[draggingidx].x,
-          y: lastpos[draggingidx].y
-        };
-
-        return copy;
-      });
-      setdraggingidx(null);
-      return;
-      }
+    
      } ;
 
     window.addEventListener("mousemove", handleMove);
@@ -197,7 +180,7 @@ setshowelem(prev => [
 })}
 </div>
     <div ref={binref} className='absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-50 h-50'>
-      <div className=' flex bg-yellow-500 w-full h-full rounded text-black-700 font-bold justify-center items-center'>RESPAWN BIN</div>
+      <div className=' flex bg-yellow-500 w-full h-full rounded text-black-700 font-bold justify-center items-center select-none'  >RESPAWN BIN</div>
     </div>
     </div>
   )
